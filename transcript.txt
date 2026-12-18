@@ -1,0 +1,158 @@
+== tools/list ==
+- search_countries: Search countries by name. Returns a list of {name, capital, region, subregion}.
+- get_country_details: Get details for one country: currencies, languages, borders, and flag URL.
+
+== tools/call search_countries {"query": "switz"} ==
+isError=False
+{
+  "name": "Switzerland",
+  "capital": "Bern",
+  "region": "Europe",
+  "subregion": "Western Europe"
+}
+
+== tools/call search_countries {"query": "   "} ==
+isError=False
+{
+  "error": "query: input must not be empty"
+}
+
+== tools/call get_country_details {"name": "Germany"} ==
+isError=False
+{
+  "name": "Germany",
+  "official_name": "Federal Republic of Germany",
+  "cca3": "DEU",
+  "capital": "Berlin",
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "currencies": [
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "symbol": "€"
+    }
+  ],
+  "languages": [
+    {
+      "code": "deu",
+      "name": "German"
+    }
+  ],
+  "borders": [
+    {
+      "cca3": "AUT",
+      "name": "Austria"
+    },
+    {
+      "cca3": "BEL",
+      "name": "Belgium"
+    },
+    {
+      "cca3": "CZE",
+      "name": "Czechia"
+    },
+    {
+      "cca3": "DNK",
+      "name": "Denmark"
+    },
+    {
+      "cca3": "FRA",
+      "name": "France"
+    },
+    {
+      "cca3": "LUX",
+      "name": "Luxembourg"
+    },
+    {
+      "cca3": "NLD",
+      "name": "Netherlands"
+    },
+    {
+      "cca3": "POL",
+      "name": "Poland"
+    },
+    {
+      "cca3": "CHE",
+      "name": "Switzerland"
+    }
+  ],
+  "flag_url": "https://raw.githubusercontent.com/mledoze/countries/master/data/DEU.svg"
+}
+
+== tools/call get_country_details {"name": "DEU"} ==
+isError=False
+{
+  "name": "Germany",
+  "official_name": "Federal Republic of Germany",
+  "cca3": "DEU",
+  "capital": "Berlin",
+  "region": "Europe",
+  "subregion": "Western Europe",
+  "currencies": [
+    {
+      "code": "EUR",
+      "name": "Euro",
+      "symbol": "€"
+    }
+  ],
+  "languages": [
+    {
+      "code": "deu",
+      "name": "German"
+    }
+  ],
+  "borders": [
+    {
+      "cca3": "AUT",
+      "name": "Austria"
+    },
+    {
+      "cca3": "BEL",
+      "name": "Belgium"
+    },
+    {
+      "cca3": "CZE",
+      "name": "Czechia"
+    },
+    {
+      "cca3": "DNK",
+      "name": "Denmark"
+    },
+    {
+      "cca3": "FRA",
+      "name": "France"
+    },
+    {
+      "cca3": "LUX",
+      "name": "Luxembourg"
+    },
+    {
+      "cca3": "NLD",
+      "name": "Netherlands"
+    },
+    {
+      "cca3": "POL",
+      "name": "Poland"
+    },
+    {
+      "cca3": "CHE",
+      "name": "Switzerland"
+    }
+  ],
+  "flag_url": "https://raw.githubusercontent.com/mledoze/countries/master/data/DEU.svg"
+}
+
+== tools/call get_country_details {"name": "Atlantis"} ==
+isError=False
+{
+  "error": "no country matches 'Atlantis'",
+  "suggestions": []
+}
+
+== tools/call get_country_details {"name": ""} ==
+isError=False
+{
+  "error": "name: input must not be empty"
+}
+
