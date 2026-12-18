@@ -51,9 +51,11 @@ interpreter in your venv and the absolute path to `server.py`:
 
 Restart Claude Desktop after editing the file.
 
-**Status:** I did NOT register this server in Claude Desktop. I only drove it from the
-official `mcp` Python SDK client (`client_demo.py`). Registering it in Claude Desktop is
-for the student to do on their own machine.
+**Status:** The server is registered in Claude Desktop's config under `mcpServers`
+as `data-explorer`, using the absolute paths above (a backup of the previous config was
+kept next to it). It was also driven end to end from the official `mcp` Python SDK
+client (`client_demo.py`, output in `transcript.txt`). I did not open Claude Desktop to
+confirm the tools appear in its UI, so restart the app and check the tools list.
 
 ## Tool reference
 
